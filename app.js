@@ -1,13 +1,6 @@
 
 "use strict";
 
-/* =========================================
-   METEOBLOOM - JAVASCRIPT
-   ========================================= */
-
-
-// 1. Elementos e variáveis principais
-
 const formulario = document.getElementById("pesquisa");
 const campoCidade = document.getElementById("cidade");
 const resultados = document.getElementById("resultados");
@@ -18,8 +11,6 @@ let grafico = null;
 let dadosGrafico = null;
 let pedidoAtual = 0;
 
-
-// 2. Interpretar os códigos meteorológicos
 
 function interpretarTempo(codigo, dia = true) {
 
@@ -100,7 +91,6 @@ function interpretarTempo(codigo, dia = true) {
 }
 
 
-// 3. Obter dados de uma API
 
 async function obterJSON(url) {
 
@@ -114,7 +104,6 @@ async function obterJSON(url) {
 }
 
 
-// 4. Apresentar mensagens
 
 function mostrarEstado(mensagem, erro = false) {
 
@@ -136,7 +125,6 @@ function esconderEstado() {
 }
 
 
-// 5. Carregar a meteorologia
 
 async function carregarMeteorologia(latitude, longitude, nome) {
 
@@ -186,8 +174,6 @@ async function carregarMeteorologia(latitude, longitude, nome) {
 
         const dados = await obterJSON(url);
 
-        // Ignorar pedidos antigos
-
         if (numeroPedido !== pedidoAtual) {
             return;
         }
@@ -222,8 +208,6 @@ async function carregarMeteorologia(latitude, longitude, nome) {
 }
 
 
-// 6. Atualizar a meteorologia atual
-
 function atualizarMeteorologia(dados) {
 
     const atual = dados.current;
@@ -251,7 +235,6 @@ function atualizarMeteorologia(dados) {
     document.getElementById("vento").textContent =
         Math.round(atual.wind_speed_10m) + " km/h";
 
-    // Encontrar a probabilidade de chuva da hora atual
 
     const horaAtual = atual.time.slice(0, 13);
 
@@ -266,8 +249,6 @@ function atualizarMeteorologia(dados) {
         chuva != null ? chuva + "%" : "--";
 }
 
-
-// 7. Apresentar a previsão semanal
 
 function apresentarPrevisao(dados) {
 
@@ -330,8 +311,6 @@ function apresentarPrevisao(dados) {
 }
 
 
-// 8. Criar o gráfico de temperaturas
-
 function criarGrafico(dados) {
 
     dadosGrafico = dados;
@@ -345,8 +324,6 @@ function criarGrafico(dados) {
 
     const canvas =
         document.getElementById("graficoTemperatura");
-
-    // Apresentar as temperaturas do dia em intervalos de 3 horas
 
     const horas = [];
     const temperaturas = [];
@@ -456,8 +433,6 @@ function criarGrafico(dados) {
 }
 
 
-// 9. Pesquisar cidades
-
 formulario.addEventListener("submit", async function (evento) {
 
     evento.preventDefault();
@@ -564,9 +539,6 @@ formulario.addEventListener("submit", async function (evento) {
     }
 });
 
-
-// 10. Localização automática
-
 botaoLocal.addEventListener("click", function () {
 
     if (!navigator.geolocation) {
@@ -623,8 +595,6 @@ botaoLocal.addEventListener("click", function () {
     );
 });
 
-
-// 11. Galeria de fotografias
 
 async function carregarGaleria(latitude, longitude, numeroPedido) {
 
@@ -768,8 +738,6 @@ async function carregarGaleria(latitude, longitude, numeroPedido) {
 }
 
 
-// 12. Alternar entre modo claro e escuro
-
 botaoTema.addEventListener("click", function () {
 
     const html = document.documentElement;
@@ -792,17 +760,12 @@ botaoTema.addEventListener("click", function () {
             '<i class="bi bi-sun"></i>';
     }
 
-    // Atualizar as cores do gráfico
 
     if (dadosGrafico !== null) {
         criarGrafico(dadosGrafico);
     }
 });
 
-
-// 13. Iniciar a aplicação
-
-// Guimarães é a cidade apresentada por defeito.
 
 carregarMeteorologia(
     41.4444,
