@@ -1,0 +1,457 @@
+
+/* =========================================
+   METEOBLOOM - ESTILOS
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+
+/* 1. Paleta de cores */
+
+:root {
+    --rosa: #f8dde8;
+    --lilas: #e9ddf7;
+    --azul: #dcecf8;
+    --verde: #dcefe5;
+    --creme: #fff8f6;
+    --branco: #ffffff;
+    --texto: #76546f;
+    --texto-suave: #806b7a;
+    --borda: #eedde8;
+
+    --bs-body-bg: var(--creme);
+    --bs-body-color: var(--texto);
+    --bs-body-font-family: 'DM Sans', sans-serif;
+    --bs-primary: #a77b99;
+    --bs-primary-rgb: 167, 123, 153;
+    --bs-link-color: #895b80;
+    --bs-link-color-rgb: 137, 91, 128;
+}
+
+
+/* 2. Estilos gerais */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+}
+
+a {
+    transition: color 0.3s;
+}
+
+section {
+    scroll-margin-top: 30px;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* 3. Menu de navegação */
+
+.navbar {
+    background: var(--branco);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.navbar-brand {
+    color: var(--texto);
+    font-size: 1.7rem;
+}
+
+.navbar-brand:hover {
+    color: #b582a4;
+}
+
+.nav-link {
+    color: var(--texto);
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 8px 15px !important;
+}
+
+.nav-link:hover {
+    background: var(--rosa);
+    color: var(--texto);
+}
+
+
+/* 4. Cabeçalho */
+
+header {
+    background: linear-gradient(
+        135deg,
+        var(--rosa),
+        var(--lilas),
+        var(--azul)
+    );
+}
+
+header h1 {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    color: var(--texto);
+}
+
+header h1::before {
+    content: "✿ ";
+}
+
+header h1::after {
+    content: " ✿";
+}
+
+header .lead {
+    margin-bottom: 30px;
+}
+
+.etiqueta {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+
+/* 5. Pesquisa */
+
+.form-control {
+    border: 2px solid var(--borda);
+    border-radius: 30px;
+    padding: 12px 20px;
+    background: var(--branco);
+    color: var(--texto);
+}
+
+.form-control:focus {
+    border-color: #d3a6c4;
+    box-shadow: 0 0 0 4px #d3a6c433;
+}
+
+#resultados {
+    max-width: 650px;
+}
+
+.list-group-item {
+    background: var(--branco);
+    color: var(--texto);
+    border-color: var(--borda);
+}
+
+.list-group-item:hover {
+    background: var(--rosa);
+    color: var(--texto);
+}
+
+
+/* 6. Botões */
+
+.btn-pastel {
+    background: var(--rosa);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-pastel:hover {
+    background: var(--lilas);
+    color: var(--texto);
+    transform: translateY(-2px);
+}
+
+.btn:focus-visible,
+a:focus-visible {
+    outline: 3px solid #a77b99;
+    outline-offset: 3px;
+}
+
+
+/* 7. Cartões */
+
+.card {
+    background: var(--branco);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 24px;
+    box-shadow: 0 6px 20px #b58bab15;
+}
+
+.painel-principal {
+    background: linear-gradient(
+        135deg,
+        var(--lilas),
+        var(--rosa)
+    );
+}
+
+.temperatura {
+    font-family: 'Quicksand', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.icone-tempo {
+    font-size: clamp(3rem, 10vw, 7rem);
+    display: inline-block;
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* 8. Informações meteorológicas */
+
+.cartao {
+    transition: 0.3s;
+}
+
+.cartao:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #b58bab25;
+}
+
+.cartao i {
+    font-size: 2rem;
+}
+
+.cartao h3 {
+    font-size: 0.95rem;
+    margin: 12px 0;
+}
+
+.cartao p {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.rosa {
+    background: var(--rosa);
+}
+
+.azul {
+    background: var(--azul);
+}
+
+.verde {
+    background: var(--verde);
+}
+
+.lilas {
+    background: var(--lilas);
+}
+
+
+/* 9. Títulos das secções */
+
+.titulo-seccao {
+    font-size: 1.6rem;
+    margin-bottom: 22px;
+}
+
+.titulo-seccao i {
+    margin-right: 8px;
+}
+
+
+/* 10. Previsão semanal */
+
+.dia-previsao {
+    text-align: center;
+    padding: 20px 10px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.dia-previsao:hover {
+    background: var(--rosa);
+    transform: translateY(-4px);
+}
+
+.dia-previsao h3 {
+    font-size: 1rem;
+}
+
+.dia-previsao .emoji {
+    font-size: 2.5rem;
+    margin: 10px 0;
+}
+
+.temp-maxima {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.temp-minima {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+
+/* 11. Gráfico */
+
+.area-grafico {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+
+/* 12. Galeria de fotografias */
+
+.foto-cartao {
+    overflow: hidden;
+    height: 100%;
+}
+
+.foto-cartao img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.foto-cartao:hover img {
+    transform: scale(1.05);
+}
+
+.foto-cartao .card-body {
+    font-size: 0.9rem;
+}
+
+
+/* 13. Perguntas frequentes */
+
+.accordion {
+    --bs-accordion-bg: var(--branco);
+    --bs-accordion-color: var(--texto);
+    --bs-accordion-border-color: var(--borda);
+    --bs-accordion-btn-color: var(--texto);
+    --bs-accordion-active-bg: var(--lilas);
+    --bs-accordion-active-color: var(--texto);
+    --bs-accordion-btn-focus-box-shadow: none;
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.accordion-button {
+    font-weight: 600;
+}
+
+
+/* 14. Rodapé */
+
+footer {
+    background: var(--lilas);
+    border-top: 3px solid var(--branco);
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+
+/* 15. Modo escuro */
+
+[data-bs-theme="dark"] {
+    --rosa: #513747;
+    --lilas: #40354f;
+    --azul: #304353;
+    --verde: #304a42;
+    --creme: #211d29;
+    --branco: #302938;
+    --texto: #f5e1ef;
+    --texto-suave: #cbb9cc;
+    --borda: #57465c;
+
+    --bs-body-bg: var(--creme);
+    --bs-body-color: var(--texto);
+    --bs-link-color: #efb9dd;
+    --bs-link-color-rgb: 239, 185, 221;
+}
+
+
+/* 16. Adaptação aos telemóveis */
+
+@media (max-width: 576px) {
+
+    header {
+        padding: 35px 12px !important;
+    }
+
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    .titulo-seccao {
+        font-size: 1.3rem;
+    }
+
+    .cartao h3 {
+        font-size: 0.85rem;
+    }
+
+    .cartao p {
+        font-size: 1.1rem;
+    }
+
+    .area-grafico {
+        height: 240px;
+    }
+
+    .foto-cartao img {
+        height: 180px;
+    }
+
+}
+
+
+/* 17. Acessibilidade das animações */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
