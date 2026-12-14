@@ -1,31 +1,44 @@
 
 /* =========================================
-   METEOBLOOM - ESTILOS
+   METEOBLOOM
+   Folha de estilos
    ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 
-/* 1. Paleta de cores */
+/* 1. Variáveis e paleta de cores */
 
 :root {
-    --rosa: #f8dde8;
-    --lilas: #e9ddf7;
-    --azul: #dcecf8;
-    --verde: #dcefe5;
-    --creme: #fff8f6;
-    --branco: #ffffff;
-    --texto: #76546f;
-    --texto-suave: #806b7a;
-    --borda: #eedde8;
 
-    --bs-body-bg: var(--creme);
+    --fundo: #f8f7fb;
+    --superficie: #ffffff;
+
+    --texto: #34313f;
+    --texto-suave: #706b7b;
+
+    --primaria: #8873ac;
+    --primaria-hover: #725d98;
+
+    --lilas: #e9e3f5;
+    --rosa: #f5e4ec;
+    --azul: #e3edf8;
+    --verde: #e1eee8;
+
+    --borda: #e9e5ee;
+
+    --sombra: 0 4px 20px rgba(62, 45, 85, 0.045);
+
+    --bs-body-bg: var(--fundo);
     --bs-body-color: var(--texto);
     --bs-body-font-family: 'DM Sans', sans-serif;
-    --bs-primary: #a77b99;
-    --bs-primary-rgb: 167, 123, 153;
-    --bs-link-color: #895b80;
-    --bs-link-color-rgb: 137, 91, 128;
+
+    --bs-primary: #8873ac;
+    --bs-primary-rgb: 136, 115, 172;
+
+    --bs-link-color: #8873ac;
+    --bs-link-color-rgb: 136, 115, 172;
+
 }
 
 
@@ -41,391 +54,1082 @@ html {
 
 body {
     margin: 0;
-    line-height: 1.7;
+    line-height: 1.65;
+    font-size: 15px;
 }
 
 h1,
 h2,
 h3,
 .navbar-brand {
-    font-family: 'Quicksand', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-weight: 700;
 }
 
 a {
-    transition: color 0.3s;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
-section {
-    scroll-margin-top: 30px;
+section,
+header {
+    scroll-margin-top: 100px;
 }
 
 img {
     max-width: 100%;
 }
 
+.marca {
+    color: var(--primaria);
+}
+
 
 /* 3. Menu de navegação */
 
 .navbar {
-    background: var(--branco);
-    padding: 18px 0;
+
+    background: var(--superficie);
+
     border-bottom: 1px solid var(--borda);
+
+    padding: 16px 0;
+
 }
 
 .navbar-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 3px;
+
     color: var(--texto);
-    font-size: 1.7rem;
+
+    font-size: 1.4rem;
+
+    font-weight: 800;
+
+    letter-spacing: -0.8px;
+
 }
 
 .navbar-brand:hover {
-    color: #b582a4;
+    color: var(--texto);
+}
+
+.logotipo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 13px;
+
+    background: var(--lilas);
+
+    color: var(--primaria);
+
+    font-size: 1.3rem;
+
+    margin-right: 8px;
+
 }
 
 .nav-link {
-    color: var(--texto);
+
+    color: var(--texto-suave);
+
+    font-size: 0.9rem;
+
     font-weight: 600;
-    border-radius: 20px;
-    padding: 8px 15px !important;
+
+    padding: 10px 15px !important;
+
+    border-radius: 8px;
+
 }
 
 .nav-link:hover {
-    background: var(--rosa);
-    color: var(--texto);
+
+    background: var(--lilas);
+
+    color: var(--primaria);
+
+}
+
+.navbar-toggler {
+    border-color: var(--borda);
 }
 
 
 /* 4. Cabeçalho */
 
 header {
+
+    padding: 65px 0;
+
     background: linear-gradient(
-        135deg,
-        var(--rosa),
-        var(--lilas),
-        var(--azul)
+        115deg,
+        var(--fundo) 10%,
+        var(--lilas) 100%
     );
-}
 
-header h1 {
-    font-size: clamp(2.5rem, 7vw, 4.5rem);
-    color: var(--texto);
-}
+    border-bottom: 1px solid var(--borda);
 
-header h1::before {
-    content: "✿ ";
-}
-
-header h1::after {
-    content: " ✿";
-}
-
-header .lead {
-    margin-bottom: 30px;
 }
 
 .etiqueta {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 3px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 0.7rem;
+
     font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+    color: var(--primaria);
+
+    margin-bottom: 18px;
+
+}
+
+header h1 {
+
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+
+    font-weight: 800;
+
+    line-height: 1.18;
+
+    letter-spacing: -2px;
+
+    margin-bottom: 22px;
+
+}
+
+.introducao {
+
+    max-width: 490px;
+
+    font-size: 1rem;
+
+    color: var(--texto-suave);
+
+    margin-bottom: 0;
+
 }
 
 
-/* 5. Pesquisa */
+/* 5. Painel de pesquisa */
+
+.painel-pesquisa {
+
+    background: var(--superficie);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 22px;
+
+    padding: 28px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.painel-pesquisa h2 {
+
+    font-size: 1.2rem;
+
+    margin-bottom: 8px;
+
+}
+
+.painel-pesquisa p {
+
+    font-size: 0.9rem;
+
+    color: var(--texto-suave);
+
+    margin-bottom: 20px;
+
+}
+
+.form-label {
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+}
+
+.campo-pesquisa {
+    position: relative;
+}
+
+.campo-pesquisa i {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 16px;
+
+    transform: translateY(-50%);
+
+    color: var(--primaria);
+
+}
 
 .form-control {
-    border: 2px solid var(--borda);
-    border-radius: 30px;
-    padding: 12px 20px;
-    background: var(--branco);
+
+    background: var(--fundo);
+
     color: var(--texto);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 11px;
+
+    padding: 13px 15px 13px 43px;
+
+    font-size: 0.95rem;
+
 }
 
 .form-control:focus {
-    border-color: #d3a6c4;
-    box-shadow: 0 0 0 4px #d3a6c433;
+
+    background: var(--superficie);
+
+    color: var(--texto);
+
+    border-color: var(--primaria);
+
+    box-shadow: 0 0 0 3px rgba(136, 115, 172, 0.12);
+
 }
 
-#resultados {
-    max-width: 650px;
+.form-control::placeholder {
+    color: var(--texto-suave);
 }
 
 .list-group-item {
-    background: var(--branco);
+
+    background: var(--superficie);
+
     color: var(--texto);
+
     border-color: var(--borda);
+
+    font-size: 0.85rem;
+
+    padding: 12px;
+
 }
 
 .list-group-item:hover {
-    background: var(--rosa);
+
+    background: var(--lilas);
+
     color: var(--texto);
+
 }
 
 
 /* 6. Botões */
 
 .btn-pastel {
-    background: var(--rosa);
-    color: var(--texto);
-    border: 1px solid var(--borda);
-    border-radius: 30px;
-    padding: 10px 22px;
-    font-weight: 700;
-    transition: 0.3s;
+
+    background: var(--primaria);
+
+    color: #ffffff;
+
+    border: 1px solid var(--primaria);
+
+    border-radius: 11px;
+
+    padding: 12px 20px;
+
+    font-weight: 600;
+
+    font-size: 0.9rem;
+
+    transition: 0.2s ease;
+
 }
 
 .btn-pastel:hover {
+
+    background: var(--primaria-hover);
+
+    color: #ffffff;
+
+    border-color: var(--primaria-hover);
+
+}
+
+.btn-local,
+.btn-tema {
+
     background: var(--lilas);
+
+    color: var(--primaria);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 11px;
+
+    width: 46px;
+
+    height: 46px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 1.1rem;
+
+}
+
+.btn-local:hover,
+.btn-tema:hover {
+
+    background: var(--rosa);
+
     color: var(--texto);
-    transform: translateY(-2px);
+
 }
 
 .btn:focus-visible,
 a:focus-visible {
-    outline: 3px solid #a77b99;
+
+    outline: 3px solid var(--primaria);
+
     outline-offset: 3px;
+
 }
 
 
-/* 7. Cartões */
+/* 7. Cabeçalhos das secções */
+
+.cabecalho-seccao {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+}
+
+.subtitulo {
+
+    display: block;
+
+    font-size: 0.65rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+    color: var(--primaria);
+
+    margin-bottom: 7px;
+
+}
+
+.cabecalho-seccao h2 {
+
+    font-size: 1.55rem;
+
+    font-weight: 800;
+
+    letter-spacing: -0.6px;
+
+    margin-bottom: 5px;
+
+}
+
+.cabecalho-seccao p {
+
+    color: var(--texto-suave);
+
+    font-size: 0.9rem;
+
+    margin: 0;
+
+}
+
+.icone-seccao {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+
+    height: 44px;
+
+    border-radius: 12px;
+
+    background: var(--lilas);
+
+    color: var(--primaria);
+
+    font-size: 1.2rem;
+
+}
+
+.fonte-dados {
+
+    font-size: 0.75rem;
+
+    color: var(--texto-suave);
+
+    white-space: nowrap;
+
+}
+
+.fonte-dados i {
+
+    color: var(--primaria);
+
+    margin-right: 4px;
+
+}
+
+
+/* 8. Cartões gerais */
 
 .card {
-    background: var(--branco);
+
+    background: var(--superficie);
+
     color: var(--texto);
+
     border: 1px solid var(--borda);
-    border-radius: 24px;
-    box-shadow: 0 6px 20px #b58bab15;
+
+    border-radius: 18px;
+
+    box-shadow: var(--sombra);
+
 }
 
+
+/* 9. Painel meteorológico principal */
+
 .painel-principal {
+
     background: linear-gradient(
-        135deg,
+        145deg,
         var(--lilas),
         var(--rosa)
     );
+
+    min-height: 300px;
+
+}
+
+.painel-principal .card-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+.localizacao {
+
+    font-size: 0.8rem;
+
+    color: var(--texto-suave);
+
+    font-weight: 600;
+
+    margin-bottom: 10px;
+
+}
+
+.localizacao i {
+    margin-right: 5px;
+}
+
+.painel-principal h2 {
+
+    font-size: 1.35rem;
+
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+
 }
 
 .temperatura {
-    font-family: 'Quicksand', sans-serif;
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    font-weight: 700;
-    line-height: 1.2;
-    margin: 15px 0;
+
+    font-family: 'Manrope', sans-serif;
+
+    font-size: clamp(3rem, 6vw, 4.5rem);
+
+    font-weight: 800;
+
+    letter-spacing: -3px;
+
+    line-height: 1.3;
+
+    margin: 12px 0 0;
+
+}
+
+.descricao {
+
+    color: var(--texto-suave);
+
+    font-size: 0.95rem;
+
+    font-weight: 500;
+
 }
 
 .icone-tempo {
-    font-size: clamp(3rem, 10vw, 7rem);
-    display: inline-block;
-    animation: flutuar 4s ease-in-out infinite;
+
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+
+    line-height: 1.3;
+
 }
 
-@keyframes flutuar {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
+.painel-nota {
 
-    50% {
-        transform: translateY(-10px);
-    }
+    border-top: 1px solid rgba(136, 115, 172, 0.2);
+
+    margin-top: 15px;
+
+    padding-top: 15px;
+
+    font-size: 0.75rem;
+
+    color: var(--texto-suave);
+
+}
+
+.painel-nota i {
+    margin-right: 5px;
 }
 
 
-/* 8. Informações meteorológicas */
+/* 10. Indicadores meteorológicos */
 
 .cartao {
-    transition: 0.3s;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+
 }
 
 .cartao:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px #b58bab25;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(62, 45, 85, 0.08);
+
 }
 
-.cartao i {
-    font-size: 2rem;
+.cartao .card-body {
+    padding: 20px;
 }
 
-.cartao h3 {
-    font-size: 0.95rem;
-    margin: 12px 0;
-}
+.icone-indicador {
 
-.cartao p {
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin: 0;
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 12px;
+
+    font-size: 1.2rem;
+
+    margin-bottom: 14px;
+
 }
 
 .rosa {
+
     background: var(--rosa);
+
+    color: #ad6487;
+
 }
 
 .azul {
+
     background: var(--azul);
+
+    color: #648ab5;
+
 }
 
 .verde {
+
     background: var(--verde);
+
+    color: #588b74;
+
 }
 
 .lilas {
+
     background: var(--lilas);
+
+    color: var(--primaria);
+
+}
+
+.cartao h3 {
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 0.85rem;
+
+    color: var(--texto-suave);
+
+    font-weight: 500;
+
+    margin-bottom: 6px;
+
+}
+
+.cartao p {
+
+    font-family: 'Manrope', sans-serif;
+
+    font-size: 1.65rem;
+
+    font-weight: 800;
+
+    letter-spacing: -0.6px;
+
+    margin-bottom: 0;
+
 }
 
 
-/* 9. Títulos das secções */
-
-.titulo-seccao {
-    font-size: 1.6rem;
-    margin-bottom: 22px;
-}
-
-.titulo-seccao i {
-    margin-right: 8px;
-}
-
-
-/* 10. Previsão semanal */
+/* 11. Previsão semanal */
 
 .dia-previsao {
+
     text-align: center;
+
     padding: 20px 10px;
+
     height: 100%;
-    transition: 0.3s;
+
+    transition: 0.2s ease;
+
 }
 
 .dia-previsao:hover {
-    background: var(--rosa);
-    transform: translateY(-4px);
+
+    border-color: var(--primaria);
+
+    transform: translateY(-3px);
+
 }
 
 .dia-previsao h3 {
-    font-size: 1rem;
+
+    font-size: 0.9rem;
+
+    text-transform: capitalize;
+
+    color: var(--texto-suave);
+
+    font-weight: 600;
+
 }
 
 .dia-previsao .emoji {
-    font-size: 2.5rem;
-    margin: 10px 0;
+
+    font-size: 2.4rem;
+
+    margin: 12px 0;
+
+}
+
+.dia-previsao .small {
+
+    color: var(--texto-suave);
+
+    font-size: 0.75rem;
+
+    min-height: 40px;
+
 }
 
 .temp-maxima {
-    font-weight: 700;
-    font-size: 1.2rem;
+
+    font-size: 1.25rem;
+
+    font-weight: 800;
+
 }
 
 .temp-minima {
+
     color: var(--texto-suave);
-    font-size: 0.95rem;
+
+    font-size: 0.9rem;
+
 }
 
 
-/* 11. Gráfico */
+/* 12. Gráfico */
 
 .area-grafico {
+
     position: relative;
-    height: 300px;
+
     width: 100%;
+
+    height: 300px;
+
 }
 
 
-/* 12. Galeria de fotografias */
+/* 13. Galeria */
 
 .foto-cartao {
+
     overflow: hidden;
+
     height: 100%;
+
 }
 
 .foto-cartao img {
+
     width: 100%;
-    height: 220px;
+
+    height: 230px;
+
     object-fit: cover;
-    transition: transform 0.4s;
+
+    transition: transform 0.3s ease;
+
 }
 
 .foto-cartao:hover img {
-    transform: scale(1.05);
+
+    transform: scale(1.025);
+
 }
 
 .foto-cartao .card-body {
-    font-size: 0.9rem;
+
+    padding: 18px;
+
+    font-size: 0.85rem;
+
+}
+
+.foto-cartao .card-body p {
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+.foto-cartao a {
+
+    font-size: 0.75rem;
+
+    color: var(--primaria);
+
 }
 
 
-/* 13. Perguntas frequentes */
+/* 14. Perguntas frequentes */
 
 .accordion {
-    --bs-accordion-bg: var(--branco);
+
+    --bs-accordion-bg: var(--superficie);
+
     --bs-accordion-color: var(--texto);
+
     --bs-accordion-border-color: var(--borda);
+
     --bs-accordion-btn-color: var(--texto);
+
     --bs-accordion-active-bg: var(--lilas);
+
     --bs-accordion-active-color: var(--texto);
+
     --bs-accordion-btn-focus-box-shadow: none;
 
-    border-radius: 20px;
+    border-radius: 18px;
+
     overflow: hidden;
+
+    box-shadow: var(--sombra);
+
 }
 
 .accordion-button {
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 0.9rem;
+
     font-weight: 600;
+
+    padding: 20px;
+
+}
+
+.accordion-body {
+
+    color: var(--texto-suave);
+
+    font-size: 0.9rem;
+
 }
 
 
-/* 14. Rodapé */
+/* 15. Mensagens da aplicação */
+
+.alert {
+
+    border-radius: 12px;
+
+    font-size: 0.9rem;
+
+}
+
+.alert-info {
+
+    background: var(--lilas);
+
+    border-color: var(--borda);
+
+    color: var(--texto);
+
+}
+
+
+/* 16. Rodapé */
 
 footer {
-    background: var(--lilas);
-    border-top: 3px solid var(--branco);
+
+    background: var(--superficie);
+
+    border-top: 1px solid var(--borda);
+
+    padding: 40px 0 22px;
+
+}
+
+.footer-marca {
+
+    font-size: 1.3rem;
+
+    font-weight: 800;
+
+    margin-bottom: 10px;
+
+}
+
+.footer-marca i {
+
+    color: var(--primaria);
+
+    margin-right: 5px;
+
 }
 
 footer p {
-    margin-bottom: 8px;
+
+    font-size: 0.85rem;
+
+    color: var(--texto-suave);
+
+    margin-bottom: 6px;
+
+}
+
+footer hr {
+
+    border-color: var(--borda);
+
+    opacity: 1;
+
+    margin: 25px 0 18px;
+
+}
+
+.rodape-final {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    font-size: 0.75rem;
+
+    color: var(--texto-suave);
+
 }
 
 
-/* 15. Modo escuro */
+/* 17. Modo escuro */
 
 [data-bs-theme="dark"] {
-    --rosa: #513747;
-    --lilas: #40354f;
-    --azul: #304353;
-    --verde: #304a42;
-    --creme: #211d29;
-    --branco: #302938;
-    --texto: #f5e1ef;
-    --texto-suave: #cbb9cc;
-    --borda: #57465c;
 
-    --bs-body-bg: var(--creme);
+    --fundo: #1c1b23;
+
+    --superficie: #25232e;
+
+    --texto: #eeeaf4;
+
+    --texto-suave: #b6afc2;
+
+    --primaria: #b5a0d8;
+
+    --primaria-hover: #9882bd;
+
+    --lilas: #373044;
+
+    --rosa: #44313f;
+
+    --azul: #2c394b;
+
+    --verde: #293d35;
+
+    --borda: #3b3546;
+
+    --sombra: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+    --bs-body-bg: var(--fundo);
+
     --bs-body-color: var(--texto);
-    --bs-link-color: #efb9dd;
-    --bs-link-color-rgb: 239, 185, 221;
+
+    --bs-link-color: #b5a0d8;
+
+    --bs-link-color-rgb: 181, 160, 216;
+
+}
+
+[data-bs-theme="dark"] .btn-pastel {
+
+    color: #25232e;
+
+}
+
+[data-bs-theme="dark"] .rosa {
+
+    color: #e0a6c1;
+
+}
+
+[data-bs-theme="dark"] .azul {
+
+    color: #a4c4e8;
+
+}
+
+[data-bs-theme="dark"] .verde {
+
+    color: #a0d2b8;
+
 }
 
 
-/* 16. Adaptação aos telemóveis */
+/* 18. Design responsivo */
+
+@media (max-width: 991px) {
+
+    header {
+        padding: 45px 0;
+    }
+
+    .navbar-nav {
+        padding-top: 15px;
+    }
+
+    .painel-pesquisa {
+        padding: 22px;
+    }
+
+}
 
 @media (max-width: 576px) {
 
+    body {
+        font-size: 14px;
+    }
+
     header {
-        padding: 35px 12px !important;
+        padding: 35px 0;
     }
 
-    .navbar-brand {
-        font-size: 1.4rem;
+    header h1 {
+
+        font-size: 2.4rem;
+
+        letter-spacing: -1.5px;
+
     }
 
-    .titulo-seccao {
+    .cabecalho-seccao h2 {
         font-size: 1.3rem;
     }
 
+    .cabecalho-seccao p {
+        font-size: 0.8rem;
+    }
+
+    .cartao .card-body {
+        padding: 15px;
+    }
+
     .cartao h3 {
-        font-size: 0.85rem;
+        font-size: 0.75rem;
     }
 
     .cartao p {
-        font-size: 1.1rem;
+        font-size: 1.3rem;
     }
 
     .area-grafico {
@@ -433,13 +1137,17 @@ footer p {
     }
 
     .foto-cartao img {
-        height: 180px;
+        height: 200px;
+    }
+
+    .rodape-final {
+        flex-direction: column;
     }
 
 }
 
 
-/* 17. Acessibilidade das animações */
+/* 19. Acessibilidade */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -450,8 +1158,11 @@ footer p {
     *,
     *::before,
     *::after {
+
         animation: none !important;
+
         transition: none !important;
+
     }
 
 }

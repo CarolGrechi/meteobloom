@@ -1,11 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="pt-PT" data-bs-theme="light">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>MeteoBloom | A tua meteorologia</title>
+    <title>MeteoBloom | Previsão Meteorológica</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
@@ -14,290 +16,616 @@
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="estilos.css">
+
 </head>
 
 <body>
 
     <!-- Menu de navegação -->
-    <nav class="navbar navbar-expand-lg">
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+
         <div class="container">
 
             <a class="navbar-brand" href="index.html">
-                <i class="bi bi-flower1"></i>
-                MeteoBloom
+
+                <span class="logotipo">
+                    <i class="bi bi-cloud-sun"></i>
+                </span>
+
+                Meteo<span class="marca">Bloom</span>
+
             </a>
 
-            <button class="navbar-toggler" type="button"
+            <button class="navbar-toggler"
+                    type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#menu"
                     aria-controls="menu"
                     aria-expanded="false"
                     aria-label="Abrir menu">
+
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
             <div class="collapse navbar-collapse" id="menu">
+
                 <div class="navbar-nav ms-auto align-items-lg-center gap-2">
 
-                    <a class="nav-link" href="#inicio">Início</a>
-                    <a class="nav-link" href="#previsao">Previsão</a>
-                    <a class="nav-link" href="#grafico">Temperaturas</a>
-                    <a class="nav-link" href="#galeria">Galeria</a>
+                    <a class="nav-link" href="#inicio">
+                        Visão geral
+                    </a>
 
-                    <button id="tema" class="btn btn-pastel"
-                            type="button" aria-label="Alternar tema">
+                    <a class="nav-link" href="#previsao">
+                        Previsão
+                    </a>
+
+                    <a class="nav-link" href="#grafico">
+                        Temperaturas
+                    </a>
+
+                    <a class="nav-link" href="#galeria">
+                        Explorar
+                    </a>
+
+                    <button id="tema"
+                            class="btn btn-tema"
+                            type="button"
+                            aria-label="Alternar tema">
+
                         <i class="bi bi-moon-stars"></i>
+
                     </button>
 
                 </div>
+
             </div>
 
         </div>
+
     </nav>
 
-    <!-- Apresentação -->
-    <header id="inicio" class="text-center py-5">
+
+    <!-- Cabeçalho -->
+
+    <header id="inicio">
+
         <div class="container">
 
-            <p class="etiqueta">O teu cantinho meteorológico</p>
+            <div class="row align-items-center g-4">
 
-            <h1 class="display-4 fw-bold">
-                MeteoBloom
-            </h1>
+                <div class="col-lg-7">
 
-            <p class="lead">
-                O tempo, com um toque de magia.
-            </p>
+                    <span class="etiqueta">
+                        <i class="bi bi-cloud-sun"></i>
+                        PLATAFORMA METEOROLÓGICA
+                    </span>
 
-            <form id="pesquisa" class="row g-2 justify-content-center">
+                    <h1>
+                        A tua previsão<br>
+                        <span class="marca">meteorológica.</span>
+                    </h1>
 
-                <div class="col-12 col-md-6">
-                    <input type="search"
-                           id="cidade"
-                           class="form-control form-control-lg"
-                           placeholder="Pesquisa uma cidade..."
-                           aria-label="Nome da cidade"
-                           required>
+                    <p class="introducao">
+                        Consulta as condições atmosféricas atuais
+                        e acompanha a previsão para os próximos dias.
+                    </p>
+
                 </div>
 
-                <div class="col-auto">
-                    <button class="btn btn-pastel btn-lg" type="submit">
-                        <i class="bi bi-search"></i>
-                        Pesquisar
-                    </button>
-                </div>
+                <div class="col-lg-5">
 
-                <div class="col-auto">
-                    <button id="local" class="btn btn-pastel btn-lg"
-                            type="button" aria-label="Usar a minha localização">
-                        <i class="bi bi-geo-alt"></i>
-                    </button>
-                </div>
+                    <div class="painel-pesquisa">
 
-            </form>
+                        <h2>Pesquisar localização</h2>
 
-            <div id="resultados" class="list-group mt-3 mx-auto"></div>
-
-        </div>
-    </header>
-
-    <main class="container py-4">
-
-        <!-- Mensagens da aplicação -->
-        <div id="estado" class="alert alert-info" role="status">
-            A carregar meteorologia...
-        </div>
-
-        <!-- Meteorologia atual -->
-        <section class="card painel-principal border-0 mb-4">
-            <div class="card-body p-4 p-md-5">
-
-                <div class="row align-items-center">
-
-                    <div class="col-8">
-
-                        <p class="etiqueta">Meteorologia atual</p>
-
-                        <h2 id="nome">Guimarães, Portugal</h2>
-
-                        <p id="temperatura" class="temperatura">--°C</p>
-
-                        <p id="descricao" class="lead">
-                            A carregar...
+                        <p>
+                            Encontra a previsão para qualquer cidade.
                         </p>
 
-                    </div>
+                        <form id="pesquisa">
 
-                    <div class="col-4 text-center">
-                        <span id="icone" class="icone-tempo">🌤️</span>
+                            <label for="cidade" class="form-label">
+                                Cidade
+                            </label>
+
+                            <div class="campo-pesquisa">
+
+                                <i class="bi bi-search"></i>
+
+                                <input type="search"
+                                       id="cidade"
+                                       class="form-control"
+                                       placeholder="Ex.: Guimarães"
+                                       required>
+
+                            </div>
+
+                            <div class="d-flex gap-2 mt-3">
+
+                                <button type="submit"
+                                        class="btn btn-pastel flex-grow-1">
+
+                                    Pesquisar
+
+                                </button>
+
+                                <button id="local"
+                                        type="button"
+                                        class="btn btn-local"
+                                        aria-label="Utilizar a minha localização"
+                                        title="Utilizar a minha localização">
+
+                                    <i class="bi bi-geo-alt"></i>
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <div id="resultados"
+                             class="list-group mt-3">
+                        </div>
+
                     </div>
 
                 </div>
 
             </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="container py-5">
+
+        <!-- Estado da aplicação -->
+
+        <div id="estado" class="alert alert-info" role="status">
+
+            A carregar informação meteorológica...
+
+        </div>
+
+
+        <!-- Meteorologia atual -->
+
+        <section class="mb-5">
+
+            <div class="cabecalho-seccao">
+
+                <div>
+
+                    <span class="subtitulo">VISÃO GERAL</span>
+
+                    <h2>Condições atuais</h2>
+
+                </div>
+
+                <span class="fonte-dados">
+
+                    <i class="bi bi-broadcast"></i>
+                    Open-Meteo
+
+                </span>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-lg-5">
+
+                    <article class="card painel-principal h-100">
+
+                        <div class="card-body p-4">
+
+                            <p class="localizacao">
+
+                                <i class="bi bi-geo-alt"></i>
+                                Localização
+
+                            </p>
+
+                            <h2 id="nome">
+                                Guimarães, Portugal
+                            </h2>
+
+                            <div class="d-flex align-items-center justify-content-between">
+
+                                <div>
+
+                                    <p id="temperatura"
+                                       class="temperatura">
+                                        --°C
+                                    </p>
+
+                                    <p id="descricao"
+                                       class="descricao">
+                                        A carregar...
+                                    </p>
+
+                                </div>
+
+                                <span id="icone"
+                                      class="icone-tempo">
+                                    🌤️
+                                </span>
+
+                            </div>
+
+                            <div class="painel-nota">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                Informação meteorológica atualizada
+                                através da API Open-Meteo.
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Indicadores meteorológicos -->
+
+                <div class="col-lg-7">
+
+                    <div class="row g-3 h-100">
+
+                        <div class="col-6">
+
+                            <article class="card cartao h-100">
+
+                                <div class="card-body">
+
+                                    <div class="icone-indicador rosa">
+                                        <i class="bi bi-thermometer-half"></i>
+                                    </div>
+
+                                    <h3>Sensação térmica</h3>
+
+                                    <p id="sensacao">--</p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <article class="card cartao h-100">
+
+                                <div class="card-body">
+
+                                    <div class="icone-indicador azul">
+                                        <i class="bi bi-droplet"></i>
+                                    </div>
+
+                                    <h3>Humidade</h3>
+
+                                    <p id="humidade">--</p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <article class="card cartao h-100">
+
+                                <div class="card-body">
+
+                                    <div class="icone-indicador verde">
+                                        <i class="bi bi-wind"></i>
+                                    </div>
+
+                                    <h3>Velocidade do vento</h3>
+
+                                    <p id="vento">--</p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <article class="card cartao h-100">
+
+                                <div class="card-body">
+
+                                    <div class="icone-indicador lilas">
+                                        <i class="bi bi-cloud-rain"></i>
+                                    </div>
+
+                                    <h3>Probabilidade de chuva</h3>
+
+                                    <p id="chuva">--</p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
-        <!-- Informações meteorológicas -->
-        <section class="row g-3 mb-5">
-
-            <div class="col-6 col-lg-3">
-                <article class="card cartao rosa h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-thermometer-half"></i>
-                        <h3>Sensação térmica</h3>
-                        <p id="sensacao">--</p>
-                    </div>
-                </article>
-            </div>
-
-            <div class="col-6 col-lg-3">
-                <article class="card cartao azul h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-droplet"></i>
-                        <h3>Humidade</h3>
-                        <p id="humidade">--</p>
-                    </div>
-                </article>
-            </div>
-
-            <div class="col-6 col-lg-3">
-                <article class="card cartao verde h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-wind"></i>
-                        <h3>Vento</h3>
-                        <p id="vento">--</p>
-                    </div>
-                </article>
-            </div>
-
-            <div class="col-6 col-lg-3">
-                <article class="card cartao lilas h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-cloud-rain"></i>
-                        <h3>Probabilidade de chuva</h3>
-                        <p id="chuva">--</p>
-                    </div>
-                </article>
-            </div>
-
-        </section>
 
         <!-- Previsão semanal -->
+
         <section id="previsao" class="mb-5">
 
-            <h2 class="titulo-seccao">
-                <i class="bi bi-calendar-week"></i>
-                Previsão para 7 dias
-            </h2>
+            <div class="cabecalho-seccao">
+
+                <div>
+
+                    <span class="subtitulo">PRÓXIMOS DIAS</span>
+
+                    <h2>Previsão semanal</h2>
+
+                    <p>
+                        Condições previstas para os próximos sete dias.
+                    </p>
+
+                </div>
+
+                <div class="icone-seccao">
+
+                    <i class="bi bi-calendar-week"></i>
+
+                </div>
+
+            </div>
 
             <div id="dias" class="row g-3"></div>
 
         </section>
 
-        <!-- Gráfico -->
+
+        <!-- Gráfico de temperaturas -->
+
         <section id="grafico" class="mb-5">
 
-            <h2 class="titulo-seccao">
-                <i class="bi bi-graph-up"></i>
-                Evolução da temperatura
-            </h2>
+            <div class="cabecalho-seccao">
+
+                <div>
+
+                    <span class="subtitulo">ANÁLISE METEOROLÓGICA</span>
+
+                    <h2>Evolução da temperatura</h2>
+
+                    <p>
+                        Variação da temperatura ao longo do dia.
+                    </p>
+
+                </div>
+
+                <div class="icone-seccao">
+
+                    <i class="bi bi-graph-up"></i>
+
+                </div>
+
+            </div>
 
             <div class="card p-3 p-md-4">
+
                 <div class="area-grafico">
+
                     <canvas id="graficoTemperatura"
                             role="img"
                             aria-label="Gráfico das temperaturas previstas">
                     </canvas>
+
                 </div>
+
             </div>
 
         </section>
 
-        <!-- Galeria -->
+
+        <!-- Galeria de fotografias -->
+
         <section id="galeria" class="mb-5">
 
-            <h2 class="titulo-seccao">
-                <i class="bi bi-camera"></i>
-                Descobre a cidade
-            </h2>
+            <div class="cabecalho-seccao">
+
+                <div>
+
+                    <span class="subtitulo">EXPLORAR</span>
+
+                    <h2>Galeria da localização</h2>
+
+                    <p>
+                        Fotografias da cidade e dos seus arredores.
+                    </p>
+
+                </div>
+
+                <div class="icone-seccao">
+
+                    <i class="bi bi-camera"></i>
+
+                </div>
+
+            </div>
 
             <div id="fotografias" class="row g-3"></div>
 
         </section>
 
-        <!-- Perguntas frequentes -->
-        <section class="mb-5">
 
-            <h2 class="titulo-seccao">
-                <i class="bi bi-chat-heart"></i>
-                Perguntas frequentes
-            </h2>
+        <!-- Perguntas frequentes -->
+
+        <section class="mb-4">
+
+            <div class="cabecalho-seccao">
+
+                <div>
+
+                    <span class="subtitulo">INFORMAÇÕES</span>
+
+                    <h2>Perguntas frequentes</h2>
+
+                </div>
+
+                <div class="icone-seccao">
+
+                    <i class="bi bi-question-circle"></i>
+
+                </div>
+
+            </div>
 
             <div class="accordion" id="perguntas">
 
                 <div class="accordion-item">
+
                     <h3 class="accordion-header">
+
                         <button class="accordion-button collapsed"
                                 type="button"
                                 data-bs-toggle="collapse"
                                 data-bs-target="#pergunta1"
                                 aria-expanded="false"
                                 aria-controls="pergunta1">
-                            De onde vêm os dados meteorológicos?
+
+                            Qual é a fonte dos dados meteorológicos?
+
                         </button>
+
                     </h3>
 
                     <div id="pergunta1"
                          class="accordion-collapse collapse"
                          data-bs-parent="#perguntas">
+
                         <div class="accordion-body">
-                            Os dados são fornecidos pela API Open-Meteo.
+
+                            Os dados meteorológicos são fornecidos
+                            pela API Open-Meteo, que disponibiliza
+                            informações e previsões meteorológicas.
+
                         </div>
+
                     </div>
+
                 </div>
 
                 <div class="accordion-item">
+
                     <h3 class="accordion-header">
+
                         <button class="accordion-button collapsed"
                                 type="button"
                                 data-bs-toggle="collapse"
                                 data-bs-target="#pergunta2"
                                 aria-expanded="false"
                                 aria-controls="pergunta2">
-                            Posso pesquisar outras cidades?
+
+                            Como funciona a pesquisa de cidades?
+
                         </button>
+
                     </h3>
 
                     <div id="pergunta2"
                          class="accordion-collapse collapse"
                          data-bs-parent="#perguntas">
+
                         <div class="accordion-body">
-                            Sim! Utiliza a pesquisa para encontrar
-                            cidades de vários países.
+
+                            A pesquisa permite encontrar cidades
+                            de diferentes países e consultar
+                            as respetivas condições meteorológicas.
+
                         </div>
+
                     </div>
+
                 </div>
 
                 <div class="accordion-item">
+
                     <h3 class="accordion-header">
+
                         <button class="accordion-button collapsed"
                                 type="button"
                                 data-bs-toggle="collapse"
                                 data-bs-target="#pergunta3"
                                 aria-expanded="false"
                                 aria-controls="pergunta3">
-                            O site funciona no telemóvel?
+
+                            Como funciona a localização automática?
+
                         </button>
+
                     </h3>
 
                     <div id="pergunta3"
                          class="accordion-collapse collapse"
                          data-bs-parent="#perguntas">
+
                         <div class="accordion-body">
-                            Sim! O MeteoBloom utiliza Bootstrap
-                            para se adaptar a diferentes ecrãs.
+
+                            O navegador solicita autorização
+                            para aceder à tua localização
+                            e apresentar a previsão meteorológica
+                            correspondente.
+
                         </div>
+
                     </div>
+
+                </div>
+
+                <div class="accordion-item">
+
+                    <h3 class="accordion-header">
+
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#pergunta4"
+                                aria-expanded="false"
+                                aria-controls="pergunta4">
+
+                            Sobre o projeto MeteoBloom
+
+                        </button>
+
+                    </h3>
+
+                    <div id="pergunta4"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#perguntas">
+
+                        <div class="accordion-body">
+
+                            O MeteoBloom é um projeto académico
+                            desenvolvido com HTML, CSS, JavaScript
+                            e Bootstrap, com integração de APIs externas.
+
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -306,27 +634,82 @@
 
     </main>
 
+
     <!-- Rodapé -->
-    <footer class="text-center py-4">
 
-        <p class="fw-bold">MeteoBloom ♡</p>
+    <footer>
 
-        <p>Meteorologia em tempo real.</p>
+        <div class="container">
 
-        <p>
-            Dados meteorológicos:
-            <a href="https://open-meteo.com/"
-               target="_blank"
-               rel="noopener noreferrer">
-                Open-Meteo
-            </a>
-        </p>
+            <div class="row g-4 align-items-center">
 
-        <small>© 2026 MeteoBloom</small>
+                <div class="col-md-6">
+
+                    <h2 class="footer-marca">
+
+                        <i class="bi bi-cloud-sun"></i>
+
+                        Meteo<span class="marca">Bloom</span>
+
+                    </h2>
+
+                    <p>
+                        Plataforma de informação meteorológica.
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 text-md-end">
+
+                    <p>
+                        Dados meteorológicos:
+
+                        <a href="https://open-meteo.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Open-Meteo
+
+                        </a>
+                    </p>
+
+                    <p>
+                        Fotografias:
+
+                        <a href="https://commons.wikimedia.org/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Wikimedia Commons
+
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="rodape-final">
+
+                <span>
+                    © 2026 MeteoBloom
+                </span>
+
+                <span>
+                    Desenvolvido por Carol Grechi
+                </span>
+
+            </div>
+
+        </div>
 
     </footer>
 
+
     <!-- Bibliotecas JavaScript -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
@@ -334,4 +717,5 @@
     <script src="app.js"></script>
 
 </body>
+
 </html>
